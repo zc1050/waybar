@@ -1,0 +1,181 @@
+
+/* ==============================================================================
+ * 色彩变量
+ * ============================================================================== */
+@define-color base-bg        rgba(0, 0, 0, 0.5);
+@define-color waybar-bg      rgba(0, 0, 0, 0.8);
+
+@define-color text-primary   #cccccc;
+@define-color text-white     #ffffff;
+@define-color text-black     #000000;
+
+@define-color accent-color   #c59a22;
+@define-color accent-dark    #a37800;
+@define-color accent-grey    rgba(100, 114, 125, 0.5);
+
+@define-color status-ok      #26A65B;
+@define-color status-warn    #ffa000;
+@define-color status-error   #eb4d4b;
+
+@define-color shadow-dark    rgba(0, 0, 0, 0.3);
+@define-color shadow-light   rgba(255, 255, 255, 0.1);
+@define-color shadow-out     rgba(0, 0, 0, 0.6);
+
+
+/* ==============================================================================
+ * 全局样式
+ * ============================================================================== */
+* {
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background-color: @waybar-bg;
+    color: @text-primary;
+    border-bottom: 3px solid @accent-grey;
+    transition: background-color .5s;
+}
+
+window#waybar.hidden    { opacity: 0.2; }
+window#waybar.termite   { background-color: #3F3F3F; }
+window#waybar.chromium  { background-color: #000000; border: none; }
+
+
+/* ==============================================================================
+ * 按钮 & 工作区
+ * ============================================================================== */
+button {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* 按钮 hover：统一效果 */
+button:hover {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 -3px @accent-color;
+}
+
+/* Linux 图标 */
+#custom-linux {
+    color: @accent-color;
+    margin-left: 22px;
+}
+
+/* 工作区列表 */
+#workspaces button {
+    padding: 0 5px;
+}
+
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 -3px @accent-dark;
+}
+
+#workspaces button.focused {
+    box-shadow: inset 0 -3px @accent-dark;
+}
+
+#workspaces button.urgent {
+    background-color: @status-error;
+    box-shadow: 0 0 5px @status-error;
+}
+
+
+/* ==============================================================================
+ * Mode (特定模式提示)
+ * ============================================================================== */
+#mode {
+    background-color: @status-error;
+    color: @text-black;
+    padding: 1px 14px;
+    margin: 6px 1px;
+    border-radius: 6px;
+}
+
+#clock {
+
+    padding: 1px 10px;
+    margin: 6px 1px;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ==============================================================================
+ * 通用模块样式
+ * ============================================================================== */
+#bluetooth, #battery, #cpu, #memory, #disk,
+#temperature, #backlight, #network, #pulseaudio,
+#power-profiles-daemon {
+    /* padding: 1px 10px; */
+    /* margin: 6px 1px; */
+    /* border-radius: 0; */
+    /* box-shadow: none; */
+
+    background-color: rgba(255, 255, 255, 0.1); /* 轻微的背景色以区分 */
+    padding: 3px 10px;
+    margin: 7px 1px;
+    border-radius: 6px; /* 增加圆角以实现“胶囊”外观 */
+}
+
+/* 右侧最后一个模块留边距 */
+.modules-right > widget:last-child > * {
+    margin-right: 6px;
+}
+
+/* Scratchpad / Window 紧凑布局 */
+#scratchpad, #window {
+    padding: 0 5px;
+    margin: 0;
+}
+
+
+/* ==============================================================================
+ * 状态逻辑：电池、音量、网络、温度...
+ * ============================================================================== */
+
+/* 电池 */
+#battery.charging,
+#battery.plugged {
+    color: @status-ok;
+}
+
+#battery.warning {
+    color: @status-warn;
+}
+
+#battery.critical:not(.charging) {
+    color: @status-error;
+    animation: blink .5s steps(12) infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: @accent-color;
+        color: @text-black;
+    }
+}
+
+/* 电源配置 */
+#power-profiles-daemon.performance { color: @status-error; }
+#power-profiles-daemon.balanced    { color: @accent-color; }
+#power-profiles-daemon.power-saver { color: @status-ok; }
+
+/* 网络 */
+#network.disconnected {
+    color: @status-error;
+}
+
+/* 音量 */
+#pulseaudio.muted {
+    color: @accent-color;
+}
+
+/* 温度 */
+#temperature.critical {
+    color: @status-error;
+}

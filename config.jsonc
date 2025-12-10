@@ -1,0 +1,159 @@
+{
+    "spacing": 4,
+    // ====================================
+    // 布局 (Layout)
+    // ====================================
+    "modules-left": [
+        "custom/logo",
+        "sway/workspaces",
+        "sway/mode",
+        "sway/scratchpad",
+        "sway/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "bluetooth",
+        "backlight",
+        "temperature",
+        "memory",
+        "cpu",
+        "battery"
+    ],
+    // ====================================
+    // Sway 模块 (Sway Modules)
+    // ====================================
+    "sway/window": {
+        "max-length": 50,
+        "format": " {} ",
+        "tooltip": false
+    },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": [
+            "",
+            ""
+        ],
+        "tooltip": false
+    },
+    // ====================================
+    // 系统指标和时间 (System Metrics & Time)
+    // ====================================
+    "clock": {
+        "timezone": "Asia/Shanghai",
+        "interval": 60,
+        "format": "<b>{:L%Y-%m-%d   %R   %A}</b>",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "{usage}%  ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}%  ",
+        "tooltip": false
+    },
+    "temperature": {
+        "tooltip": false,
+        "critical-threshold": 80,
+        "format": "{temperatureC}°C {icon}",
+        "format-icons": [
+            "",
+            "",
+            ""
+        ]
+    },
+    // ====================================
+    // 硬件和电源 (Hardware & Power)
+    // ====================================
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "tooltip": false,
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        // "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-charging": "{capacity}% {icon}",
+        "tooltip": false,
+        "format-icons": [
+            "󰂃",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ]
+    },
+    // ====================================
+    // 通信与音频 (Comm & Audio)
+    // ====================================
+    "network": {
+        "format-wifi": "{signalStrength}%  ",
+        "format-ethernet": "{ipaddr}/{cidr} ",
+        "tooltip-format": "{essid}",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected 󰖪 "
+    },
+    "pulseaudio": {
+        "tooltip": false,
+        "max-volume": 100,
+        "format": "{volume}% {icon}  {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": " ",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
+    },
+    "bluetooth": {
+        "format": "{status} ",
+        "format-connected": " {device_alias} ",
+        "format-connected-battery": "{device_battery_percentage}% ",
+        "tooltip-format-connected": "{device_alias}"
+    },
+    // ====================================
+    "custom/logo": {
+        "tooltip": false,
+        "format": ""
+    }
+}
