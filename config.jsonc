@@ -29,7 +29,7 @@
   "sway/window": {
     "max-length": 50,
     "format": " {} ",
-    "tooltip": true
+    "tooltip": false
   },
   "sway/mode": {
     "format": "<span style=\"italic\">{}</span>"
